@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: holiday
+      POSTGRES_USER: holiday
+      POSTGRES_PASSWORD: holiday
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U holiday"]
+      interval: 5s
+      retries: 10
+
+  # Optional: run the API in a container too (otherwise start it from IntelliJ).
+  backend:
+    build: ./backend
+    profiles: ["full"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/holiday
+      DB_USER: holiday
+      DB_PASSWORD: holiday
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
