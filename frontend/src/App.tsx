@@ -138,6 +138,7 @@ export default function App() {
               onToggleWatch={() =>
                 mutate(() => api.update(item.id, { ...toInput(item), restockWatch: !item.restockWatch }))
               }
+              onRefresh={() => mutate(() => api.refresh(item.id))}
             />
           ))}
         </ul>

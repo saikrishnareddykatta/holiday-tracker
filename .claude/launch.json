@@ -2,6 +2,8 @@
   "version": "0.0.1",
   "configurations": [
     { "name": "backend", "runtimeExecutable": "mvn", "runtimeArgs": ["-f", "backend/pom.xml", "spring-boot:run", "-q"], "port": 8080 },
-    { "name": "frontend", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "dev"], "port": 5173 }
+    { "name": "frontend", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "frontend", "run", "dev"], "port": 5173 },
+    { "name": "backend-8081", "runtimeExecutable": "mvn", "runtimeArgs": ["-f", "backend/pom.xml", "spring-boot:run", "-q", "-Dspring-boot.run.arguments=--server.port=8081 --app.cors.allowed-origins=http://localhost:5174 --app.price-check.initial-delay=PT10S --app.price-check.interval=PT1M"], "port": 8081 },
+    { "name": "frontend-8081", "runtimeExecutable": "sh", "runtimeArgs": ["-c", "API_PROXY_TARGET=http://localhost:8081 npm --prefix frontend run dev -- --port 5174"], "port": 5174 }
   ]
 }

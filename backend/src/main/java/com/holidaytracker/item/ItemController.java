@@ -43,6 +43,12 @@ public class ItemController {
         return ItemResponse.from(service.updateStock(id, req.stockStatus()));
     }
 
+    /** Re-checks a store-linked item's price and stock right away. */
+    @PostMapping("/{id}/refresh")
+    public ItemResponse refresh(@PathVariable Long id) {
+        return ItemResponse.from(service.refresh(id));
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);

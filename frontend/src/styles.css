@@ -68,7 +68,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 
 .card {
-  display: grid; grid-template-columns: 1fr auto auto auto; gap: 20px; align-items: center;
+  display: grid; grid-template-columns: auto 1fr auto auto auto; gap: 20px; align-items: center;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px;
 }
 .card h3 { margin: 0; font-size: 1.05rem; }
@@ -105,7 +105,36 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
 @media (max-width: 720px) {
-  .card { grid-template-columns: 1fr auto; }
-  .card-stock { align-items: flex-start; }
+  .card { grid-template-columns: auto 1fr auto; }
+  .card-stock { grid-column: 2 / -1; flex-direction: row; align-items: center; }
   .card-actions { grid-column: 1 / -1; justify-content: flex-end; }
 }
+
+/* Product search & picking */
+.search-row { display: flex; gap: 8px; }
+.search-row input { flex: 1; }
+.results { margin-bottom: 8px; }
+.hint, .empty-small { color: var(--muted); font-size: 0.9rem; margin: 4px 0 8px; }
+.result-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 6px; max-height: 320px; overflow-y: auto; }
+.result {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; font: inherit; color: inherit;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; cursor: pointer;
+}
+.result:hover { border-color: var(--accent); }
+.result-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.result-title { font-weight: 600; }
+.result-store { color: var(--muted); font-size: 0.85rem; }
+.result-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.result-side .price { font-size: 1rem; }
+.picked {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--muted-bg); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px;
+}
+.btn.link { background: none; border: 0; padding: 4px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.btn.small { font-size: 0.8rem; padding: 3px 8px; }
+.thumb {
+  width: 40px; height: 40px; flex: none; border-radius: 8px; background: var(--muted-bg); color: var(--muted);
+  display: grid; place-items: center; font-weight: 700; overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.meta { margin: 2px 0 0; color: var(--muted); font-size: 0.8rem; }

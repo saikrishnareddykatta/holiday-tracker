@@ -13,6 +13,14 @@ spring:
 app:
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  catalog:
+    demo:
+      enabled: ${CATALOG_DEMO_ENABLED:true}   # fake stores until real sources are connected
+    search-timeout: PT5S
+  price-check:
+    enabled: ${PRICE_CHECK_ENABLED:true}
+    initial-delay: PT1M
+    interval: ${PRICE_CHECK_INTERVAL:PT30M}
 
 management:
   endpoints:
