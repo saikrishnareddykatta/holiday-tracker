@@ -18,6 +18,8 @@
 
   <properties>
     <java.version>21</java.version>
+    <!-- Boot 3.3's default (1.19.x) speaks Docker API 1.32, which current Docker engines (e.g. GitHub runners) reject. -->
+    <testcontainers.version>1.21.4</testcontainers.version>
   </properties>
 
   <dependencies>
